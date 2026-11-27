@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#15132b">
+  <link rel="canonical" href="https://demigodofa.github.io/everhatch-media/">
   <meta name="description" content="Grow flowers above a neon Japanese market and earn a many-tailed garden fox. Watch Everhatch gameplay and play the free Roblox beta.">
   <meta property="og:title" content="Everhatch · A rooftop garden on Roblox">
   <meta property="og:description" content="Plant your first flower, visit the market and meet the Canal Courier. Watch gameplay or play the free 16+ beta.">
@@ -13,6 +14,17 @@
   <meta property="og:image:alt" content="The Everhatch gardener and the many-tailed Canal Courier in illustrated rooftop market art">
   <meta name="twitter:card" content="summary_large_image">
   <title>Everhatch · A rooftop garden on Roblox</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "Everhatch gameplay — from rooftop garden to harvest market",
+      "description": "An early gameplay clip of planting and visiting the market in Everhatch, a free Roblox farming beta.",
+      "thumbnailUrl": "https://demigodofa.github.io/everhatch-media/rooftop.jpg",
+      "uploadDate": "2026-11-27T16:34:24Z",
+      "contentUrl": "https://demigodofa.github.io/everhatch-media/first-garden.mp4"
+    }
+  </script>
   <style>
     * { box-sizing: border-box }
     :root { color-scheme: dark; font-family: "DM Sans", system-ui, sans-serif; color: #fff4dd; background: #15132b }
@@ -53,7 +65,9 @@
     <img class="cover" src="cover.jpg" alt="Illustrated cover featuring a gardener and the many-tailed Canal Courier" width="1920" height="1080" fetchpriority="high">
     <section class="intro" aria-labelledby="garden">
       <div><h2 id="garden">Your rooftop garden</h2><p>Grow a flower above a neon Japanese market. Sell it for Farm Cash or save it for a market order. Work toward a fox that helps your next crop grow.</p></div>
-      <p class="eligibility">Free beta by Demigodofa<br>Age-checked Roblox accounts 16+</p>
+      <div class="eligibility">Free beta by Demigodofa<br>Age-checked Roblox accounts 16+
+        <p id="weekend-event"><a href="https://www.roblox.com/events/2747914695093649973">Rooftop Garden Weekend</a><br>Through <time datetime="2026-11-29T22:00:00-05:00">Nov 29 at 10 p.m. Eastern</time></p>
+      </div>
     </section>
     <section class="film" aria-labelledby="watch">
       <h2 id="watch">Watch the garden in play</h2>
@@ -71,5 +85,11 @@
     <a href="https://bloxstack.app/playtests/ptvhkp-everhatch-16-can-you-grow-a-sunflower-taller-than-your-avata">Leave playtest feedback</a>
     <a href="https://github.com/Demigodofa/everhatch-media/releases/tag/first-garden">Download clips and cover art</a>
   </footer>
+  <script>
+    const weekend = document.getElementById("weekend-event");
+    if (Date.now() >= Date.parse(weekend.querySelector("time").dateTime)) {
+      weekend.hidden = true;
+    }
+  </script>
 </body>
 </html>
