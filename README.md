@@ -8,6 +8,8 @@ Grow flowers above a neon Japanese market. Sell your first harvest for Farm Cash
 
 ## Gameplay and cover art
 
+- [Watch the 15-second Rooftop Garden trailer with sound](https://demigodofa.github.io/everhatch-media/#trailer)
+
 - [Download the 10-second vertical Courier clip (MP4)](https://github.com/Demigodofa/everhatch-media/releases/download/first-garden/Everhatch.-.Rooftop.Courier.-.vertical.mp4). A garden still introduces the fox, followed by earlier market gameplay.
 - [Download the 15-second landscape gameplay clip (MP4)](https://github.com/Demigodofa/everhatch-media/releases/download/first-garden/Everhatch.-.First.garden.-.Roblox.preview.mp4). Planting and the market as they appeared in an earlier build.
 - [Download the square cover (PNG)](https://github.com/Demigodofa/everhatch-media/releases/download/first-garden/Selected.DNA.Hatch.square.png). The illustrated cover features the gardener and the Canal Courier.
