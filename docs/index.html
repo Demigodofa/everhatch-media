@@ -31,10 +31,11 @@
     :root { color-scheme: dark; font-family: "DM Sans", system-ui, sans-serif; color: #fff4dd; background: #15132b }
     body { margin: 0 }
     main, footer { width: min(100% - 2rem, 62rem); margin-inline: auto }
-    header { padding-block: 1.5rem .8rem; border-bottom: 1px solid #63506e; display: flex; gap: 1rem; align-items: baseline; justify-content: space-between }
+    header { padding-block: 1.5rem .8rem; border-bottom: 1px solid #63506e; display: flex; gap: 1rem; align-items: baseline; justify-content: space-between; flex-wrap: wrap }
     h1, h2, p { margin: 0 }
     h1 { font: italic 900 clamp(1.75rem, 5vw, 3rem)/1 "Barlow Condensed", "Arial Narrow", system-ui, sans-serif; letter-spacing: -.055em }
     .eligibility, footer { font-size: .9375rem; color: #e1cfdd }
+    .languages { display: flex; gap: .65rem; flex-wrap: wrap; font-size: .875rem }
     .cover { width: 100%; height: auto; display: block; border-block-end: .24rem solid #ff548d }
     .intro { display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; padding: clamp(1rem, 4vw, 2.25rem) 0 }
     h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); line-height: 1.08; letter-spacing: -.035em }
@@ -62,26 +63,35 @@
 </head>
 <body>
   <main>
-    <header><h1>Everhatch</h1><a class="play" href="https://www.roblox.com/games/126168439368571/Everhatch">Play on Roblox</a></header>
+    <header>
+      <h1>Everhatch</h1>
+      <nav class="languages" aria-label="Language">
+        <a href="?lang=en" hreflang="en" lang="en">English</a>
+        <a href="?lang=pt-BR" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+        <a href="?lang=es" hreflang="es" lang="es">Español</a>
+        <a href="?lang=ja" hreflang="ja" lang="ja">日本語</a>
+      </nav>
+      <a class="play" data-i18n="play" href="https://www.roblox.com/games/126168439368571/Everhatch">Play on Roblox</a>
+    </header>
     <img class="cover" src="cover.jpg" alt="Illustrated cover featuring a gardener and the many-tailed Canal Courier" width="1920" height="1080" fetchpriority="high">
     <section class="intro" aria-labelledby="garden">
-      <div><h2 id="garden">Your rooftop garden</h2><p>Grow a flower above a neon Japanese market. Sell it for Farm Cash or save it for a market order. Work toward a fox that helps your next crop grow.</p></div>
-      <div class="eligibility">Free beta by Demigodofa<br>Age-checked Roblox accounts 16+
-        <p id="weekend-event"><a href="https://www.roblox.com/events/2747914695093649973">Rooftop Garden Weekend</a><br>Through <time datetime="2026-11-29T22:00:00-05:00">Nov 29 at 10 p.m. Eastern</time></p>
+      <div><h2 id="garden" data-i18n="gardenTitle">Your rooftop garden</h2><p data-i18n="gardenBody">Grow a flower above a neon Japanese market. Sell it for Farm Cash or save it for a market order. Work toward a fox that helps your next crop grow.</p></div>
+      <div class="eligibility"><span data-i18n="beta">Free beta by Demigodofa</span><br><span data-i18n="age">Age-checked Roblox accounts 16+</span>
+        <p id="weekend-event"><a data-i18n="event" href="https://www.roblox.com/events/2747914695093649973">Rooftop Garden Weekend</a><br><span data-i18n="until">Until</span> <time datetime="2026-11-29T22:00:00-05:00">Nov 29 at 10 p.m. Eastern</time></p>
       </div>
     </section>
     <section id="trailer" class="film" aria-labelledby="watch">
-      <h2 id="watch">Watch the garden in play</h2>
+      <h2 id="watch" data-i18n="watch">Watch the garden in play</h2>
       <video class="portrait" controls playsinline preload="none" poster="rooftop-trailer.jpg" aria-label="Everhatch rooftop garden trailer showing a sprout, bud, open flower, first sale and the Canal Courier" src="rooftop-trailer.mp4">
         <a href="rooftop-trailer.mp4">Watch the rooftop garden trailer</a>
       </video>
-      <p><a class="play" href="https://www.roblox.com/games/126168439368571/Everhatch">Play the free beta</a></p>
-      <details><summary>Planting and the market · 15 seconds</summary>
+      <p><a class="play" data-i18n="playBeta" href="https://www.roblox.com/games/126168439368571/Everhatch">Play the free beta</a></p>
+      <details><summary data-i18n="planting">Planting and the market · 15 seconds</summary>
         <video class="wide" controls playsinline preload="none" poster="rooftop.jpg" aria-label="Earlier widescreen gameplay showing planting and the market" src="first-garden.mp4">
           <a href="first-garden.mp4">Watch the 15-second garden clip</a>
         </video>
       </details>
-      <details><summary>Meet the Canal Courier · 10 seconds</summary>
+      <details><summary data-i18n="courier">Meet the Canal Courier · 10 seconds</summary>
         <video class="portrait" controls playsinline preload="none" aria-label="A garden still of the white fox followed by earlier market gameplay" src="courier.mp4">
           <a href="courier.mp4">Watch the 10-second Courier clip</a>
         </video>
@@ -89,13 +99,35 @@
     </section>
   </main>
   <footer>
-    <a href="https://bloxstack.app/playtests/ptvhkp-everhatch-16-can-you-grow-a-sunflower-taller-than-your-avata">Leave playtest feedback</a>
-    <a href="https://github.com/Demigodofa/everhatch-media/releases/tag/first-garden">Download clips and cover art</a>
+    <a data-i18n="feedback" href="https://bloxstack.app/playtests/ptvhkp-everhatch-16-can-you-grow-a-sunflower-taller-than-your-avata">Leave playtest feedback</a>
+    <a data-i18n="download" href="https://github.com/Demigodofa/everhatch-media/releases/tag/first-garden">Download clips and cover art</a>
   </footer>
   <script>
+    const translations = {
+      en: { play: "Play on Roblox", gardenTitle: "Your rooftop garden", gardenBody: "Grow a flower above a neon Japanese market. Sell it for Farm Cash or save it for a market order. Work toward a fox that helps your next crop grow.", beta: "Free beta by Demigodofa", age: "Age-checked Roblox accounts 16+", event: "Rooftop Garden Weekend", until: "Until", watch: "Watch the garden in play", playBeta: "Play the free beta", planting: "Planting and the market · 15 seconds", courier: "Meet the Canal Courier · 10 seconds", feedback: "Leave playtest feedback", download: "Download clips and cover art" },
+      "pt-BR": { play: "Jogar no Roblox", gardenTitle: "Seu jardim na cobertura", gardenBody: "Cultive uma flor acima de um mercado japonês neon. Venda por Dinheiro da Fazenda ou guarde para um pedido do mercado. Trabalhe para ganhar uma raposa que ajuda sua próxima plantação a crescer.", beta: "Beta grátis da Demigodofa", age: "Contas Roblox com verificação de idade: 16+", event: "Fim de semana Jardim na Cobertura", until: "Até", watch: "Veja o jardim em ação", playBeta: "Jogar o beta grátis", planting: "Plantio e mercado · 15 segundos", courier: "Conheça o Courier do Canal · 10 segundos", feedback: "Enviar feedback do playtest", download: "Baixar clipes e arte de capa" },
+      es: { play: "Jugar en Roblox", gardenTitle: "Tu jardín en la azotea", gardenBody: "Cultiva una flor sobre un mercado japonés de neón. Véndela por Dinero de Granja o guárdala para un pedido del mercado. Consigue un zorro que ayuda a que tu próximo cultivo crezca.", beta: "Beta gratis de Demigodofa", age: "Cuentas de Roblox con edad verificada: 16+", event: "Fin de semana Jardín en la Azotea", until: "Hasta", watch: "Mira el jardín en acción", playBeta: "Jugar la beta gratis", planting: "Siembra y mercado · 15 segundos", courier: "Conoce al Mensajero del Canal · 10 segundos", feedback: "Enviar comentarios del playtest", download: "Descargar clips y arte de portada" },
+      ja: { play: "Robloxでプレイ", gardenTitle: "屋上の庭", gardenBody: "ネオンの日本風マーケットの上で花を育てよう。ファームキャッシュに売るか、マーケット注文のために残せます。次の作物の成長を助けるキツネを目指そう。", beta: "Demigodofaによる無料ベータ", age: "年齢確認済みのRobloxアカウント（16歳以上）", event: "屋上ガーデン・ウィークエンド", until: "終了", watch: "庭のプレイ動画", playBeta: "無料ベータをプレイ", planting: "植え付けとマーケット · 15秒", courier: "運河のクーリエに会おう · 10秒", feedback: "プレイテストの感想を送る", download: "動画とカバーアートをダウンロード" }
+    };
+    const requested = new URLSearchParams(location.search).get("lang");
+    const locale = Object.hasOwn(translations, requested) ? requested : "en";
+    const copy = translations[locale];
+    document.documentElement.lang = locale;
+    document.title = locale === "en" ? "Everhatch · A rooftop garden on Roblox" : `${copy.gardenTitle} · Everhatch`;
+    for (const [key, value] of Object.entries(copy)) {
+      const element = document.querySelector(`[data-i18n="${key}"]`);
+      if (element) element.textContent = value;
+    }
+    for (const link of document.querySelectorAll(".languages a")) {
+      if (link.getAttribute("hreflang") === locale) link.setAttribute("aria-current", "page");
+    }
     const weekend = document.getElementById("weekend-event");
     if (Date.now() >= Date.parse(weekend.querySelector("time").dateTime)) {
       weekend.hidden = true;
+    } else {
+      weekend.querySelector("time").textContent = new Intl.DateTimeFormat(locale, {
+        timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short"
+      }).format(new Date(weekend.querySelector("time").dateTime));
     }
   </script>
 </body>
