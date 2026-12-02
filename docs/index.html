@@ -194,24 +194,33 @@
     }
 
     const shareLabels = {
-      en: { button: "Copy play link", copied: "Roblox link copied" },
-      "pt-BR": { button: "Copiar link do jogo", copied: "Link do Roblox copiado" },
-      es: { button: "Copiar enlace del juego", copied: "Enlace de Roblox copiado" },
-      ja: { button: "プレイ用リンクをコピー", copied: "Robloxのリンクをコピーしました" },
-      ko: { button: "플레이 링크 복사", copied: "Roblox 링크를 복사했어요" },
+      en: { share: "Share play link", copy: "Copy play link", copied: "Roblox link copied" },
+      "pt-BR": { share: "Compartilhar link do jogo", copy: "Copiar link do jogo", copied: "Link do Roblox copiado" },
+      es: { share: "Compartir enlace del juego", copy: "Copiar enlace del juego", copied: "Enlace de Roblox copiado" },
+      ja: { share: "プレイ用リンクを共有", copy: "プレイ用リンクをコピー", copied: "Robloxのリンクをコピーしました" },
+      ko: { share: "플레이 링크 공유", copy: "플레이 링크 복사", copied: "Roblox 링크를 복사했어요" },
     };
     const shareButton = document.querySelector("#share-game");
     const shareStatus = document.querySelector("#share-status");
     const shareLabel = shareLabels[locale];
-    shareButton.textContent = shareLabel.button;
+    const shareData = { title: "Everhatch", url: shareButton.dataset.url };
+    const canShare = typeof navigator.share === "function" && navigator.canShare?.(shareData);
+    shareButton.textContent = canShare ? shareLabel.share : shareLabel.copy;
     shareButton.hidden = false;
     shareButton.addEventListener("click", async () => {
-      const url = shareButton.dataset.url;
+      if (canShare) {
+        try {
+          await navigator.share(shareData);
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
       try {
-        await navigator.clipboard.writeText(url);
+        await navigator.clipboard.writeText(shareData.url);
         shareStatus.textContent = shareLabel.copied;
       } catch {
-        shareStatus.textContent = url;
+        shareStatus.textContent = shareData.url;
       }
     });
 
