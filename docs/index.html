@@ -94,7 +94,7 @@
       </video>
       <div class="game-actions">
         <a class="play" data-i18n="playBeta" href="https://www.roblox.com/join/70ch6">Join the free beta</a>
-        <button type="button" class="share-game" id="share-game" data-url="https://www.roblox.com/join/yfw7a" hidden>Share Everhatch</button>
+        <button type="button" class="share-game" id="share-game" data-url="https://www.roblox.com/join/yfw7a" hidden>Copy play link</button>
         <span id="share-status" class="eligibility" role="status"></span>
       </div>
       <details><summary data-i18n="planting">Planting and the market · 15 seconds</summary>
@@ -133,10 +133,10 @@
     }
 
     const shareLabels = {
-      en: { button: "Share Everhatch", copied: "Roblox link copied" },
-      "pt-BR": { button: "Compartilhar Everhatch", copied: "Link do Roblox copiado" },
-      es: { button: "Compartir Everhatch", copied: "Enlace de Roblox copiado" },
-      ja: { button: "Everhatchを共有", copied: "Robloxのリンクをコピーしました" }
+      en: { button: "Copy play link", copied: "Roblox link copied" },
+      "pt-BR": { button: "Copiar link do jogo", copied: "Link do Roblox copiado" },
+      es: { button: "Copiar enlace del juego", copied: "Enlace de Roblox copiado" },
+      ja: { button: "プレイ用リンクをコピー", copied: "Robloxのリンクをコピーしました" }
     };
     const shareButton = document.querySelector("#share-game");
     const shareStatus = document.querySelector("#share-status");
@@ -145,15 +145,6 @@
     shareButton.hidden = false;
     shareButton.addEventListener("click", async () => {
       const url = shareButton.dataset.url;
-      shareStatus.textContent = "";
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Everhatch", url });
-          return;
-        } catch (error) {
-          if (error.name === "AbortError") return;
-        }
-      }
       try {
         await navigator.clipboard.writeText(url);
         shareStatus.textContent = shareLabel.copied;
