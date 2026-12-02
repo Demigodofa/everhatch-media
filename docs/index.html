@@ -73,6 +73,10 @@
       </nav>
       <a class="play" data-i18n="play" href="https://www.roblox.com/join/70ch6">Play on Roblox</a>
     </header>
+    <p id="event-notice" hidden data-start="2026-12-02T21:00:00Z" data-end="2026-12-02T23:00:00Z">
+      <a href="https://www.roblox.com/events/72441178475332239">Rooftop Harvest on Roblox</a>
+      <span></span>
+    </p>
     <img class="cover" src="cover.jpg" alt="Illustrated cover featuring a gardener and the many-tailed Canal Courier" width="1920" height="1080" fetchpriority="high">
     <section class="intro" aria-labelledby="garden">
       <div><h2 id="garden" data-i18n="gardenTitle">Your rooftop garden</h2><p data-i18n="gardenBody">Grow a flower above a neon Japanese market. Sell it for Farm Cash or save it for a market order. Work toward a fox that helps your next crop grow.</p><p data-i18n="seedKiosk">Choose from 96 seed packets with rotating stock and sale-based unlocks. Open Odds at the kiosk to see the chances.</p><p data-i18n="farmGear">After selling your first flower, tap Shop Farm Gear on the payout to buy a Court Sprayer for $3 in Farm Cash. Save $240 in Farm Cash for a permanent Harvest Basket that picks ripe crops in one row.</p><p data-i18n="launchChallenge">Aim at a flag in first person, pull back the band, and release. A standard shot costs $2 in Farm Cash. Each hit earns a City Pop Plum seed. Unlock giant shots once for $600 in Farm Cash, then pay $10 per shot. Each giant hit earns a Sunburst Sunflower seed.</p></div>
@@ -119,6 +123,23 @@
     }
     for (const link of document.querySelectorAll(".languages a")) {
       if (link.getAttribute("hreflang") === locale) link.setAttribute("aria-current", "page");
+    }
+    const eventNotice = document.querySelector("#event-notice");
+    const eventEnd = new Date(eventNotice.dataset.end);
+    const remaining = eventEnd.getTime() - Date.now();
+    if (remaining > 0) {
+      const eventLabels = {
+        en: "Rooftop Harvest on Roblox",
+        "pt-BR": "Colheita no Terraço no Roblox",
+        es: "Cosecha en la azotea en Roblox",
+        ja: "Robloxの屋上収穫イベント"
+      };
+      const eventTime = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+      const eventStart = new Date(eventNotice.dataset.start);
+      eventNotice.querySelector("a").textContent = eventLabels[locale];
+      eventNotice.querySelector("span").textContent = ` · ${eventTime.format(eventStart)} – ${eventTime.format(eventEnd)}`;
+      eventNotice.hidden = false;
+      setTimeout(() => { eventNotice.hidden = true; }, remaining);
     }
   </script>
 </body>
