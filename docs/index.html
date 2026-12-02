@@ -95,6 +95,7 @@
     <section class="film" aria-labelledby="arcade-challenge">
       <h2 id="arcade-challenge" data-i18n="arcadeTitle">Land a trick, grow a Ramune Berry</h2>
       <p data-i18n="arcadeBody">Once you have a scooter, cross the bridge from Harvest Market to Riverside Arcade. Land a Tailwhip on the coral ramp to earn a Ramune Berry seed for your garden.</p>
+      <p data-i18n="courierBody">Once you pick a ripe Ramune Berry, pack it at Harvest Market and ride to Riverside Night Market. Your first delivery earns 22 Farm Cash and a permanent enamel scooter badge.</p>
     </section>
     <section id="trailer" class="film" aria-labelledby="watch">
       <h2 id="watch" data-i18n="watch">Watch the garden in play</h2>
@@ -149,16 +150,16 @@
     const locale = Object.hasOwn(translations, requested) ? requested : "en";
     const copy = translations[locale];
     const arcadeCopy = {
-      en: ["Land a trick, grow a Ramune Berry", "Once you have a scooter, cross the bridge from Harvest Market to Riverside Arcade. Land a Tailwhip on the coral ramp to earn a Ramune Berry seed for your garden."],
-      "pt-BR": ["Acerte a manobra e plante uma Ramune Berry", "Quando tiver um patinete, atravesse a ponte do Harvest Market até o Riverside Arcade. Acerte um Tailwhip na rampa coral para ganhar uma semente de Ramune Berry para o seu jardim."],
-      es: ["Clava un truco y cultiva una Ramune Berry", "Cuando tengas un patinete, cruza el puente desde Harvest Market hasta Riverside Arcade. Aterriza un Tailwhip en la rampa coral para ganar una semilla de Ramune Berry para tu jardín."],
-      ja: ["トリックを決めて、ラムネベリーを育てよう", "キックボードを手に入れたら、Harvest Marketから橋を渡ってRiverside Arcadeへ。コーラル色のランプで「Tailwhip」の着地を決めると、庭に植えられるラムネベリーの種が手に入ります。"],
-      ko: ["트릭을 성공하고 라무네 베리를 키워 보세요", "킥보드를 얻으면 Harvest Market에서 다리를 건너 Riverside Arcade로 가세요. 산호색 램프에서 Tailwhip을 성공적으로 착지하면 텃밭에 심을 라무네 베리 씨앗을 받아요."],
+      en: ["Land a trick, grow a Ramune Berry", "Once you have a scooter, cross the bridge from Harvest Market to Riverside Arcade. Land a Tailwhip on the coral ramp to earn a Ramune Berry seed for your garden.", "Once you pick a ripe Ramune Berry, pack it at Harvest Market and ride to Riverside Night Market. Your first delivery earns 22 Farm Cash and a permanent enamel scooter badge."],
+      "pt-BR": ["Acerte a manobra e plante uma Ramune Berry", "Quando tiver um patinete, atravesse a ponte do Harvest Market até o Riverside Arcade. Acerte um Tailwhip na rampa coral para ganhar uma semente de Ramune Berry para o seu jardim.", "Colha uma Ramune Berry madura, embale a fruta no Harvest Market e leve de patinete ao Riverside Night Market. A primeira entrega rende 22 Farm Cash e um emblema de patinete esmaltado permanente."],
+      es: ["Clava un truco y cultiva una Ramune Berry", "Cuando tengas un patinete, cruza el puente desde Harvest Market hasta Riverside Arcade. Aterriza un Tailwhip en la rampa coral para ganar una semilla de Ramune Berry para tu jardín.", "Recoge una Ramune Berry madura, empácala en Harvest Market y llévala en patinete a Riverside Night Market. En tu primera entrega ganas 22 Farm Cash y una insignia esmaltada permanente para tu patinete."],
+      ja: ["トリックを決めて、ラムネベリーを育てよう", "キックボードを手に入れたら、Harvest Marketから橋を渡ってRiverside Arcadeへ。コーラル色のランプで「Tailwhip」の着地を決めると、庭に植えられるラムネベリーの種が手に入ります。", "熟したラムネベリーを収穫したら、Harvest Marketで荷造りし、キックボードでRiverside Night Marketまで届けよう。初回の配達でファームキャッシュ22と、ずっと使えるキックボード用のエナメルバッジがもらえます。"],
+      ko: ["트릭을 성공하고 라무네 베리를 키워 보세요", "킥보드를 얻으면 Harvest Market에서 다리를 건너 Riverside Arcade로 가세요. 산호색 램프에서 Tailwhip을 성공적으로 착지하면 텃밭에 심을 라무네 베리 씨앗을 받아요.", "잘 익은 라무네 베리를 따서 Harvest Market에서 포장한 뒤, 킥보드를 타고 Riverside Night Market에 배달하세요. 첫 배달을 마치면 농장 캐시 22와 영구 에나멜 킥보드 배지를 받아요."],
     };
-    const [arcadeTitle, arcadeBody] = arcadeCopy[locale];
+    const [arcadeTitle, arcadeBody, courierBody] = arcadeCopy[locale];
     document.documentElement.lang = locale;
     document.title = locale === "en" ? "Everhatch · A rooftop garden on Roblox" : `${copy.gardenTitle} · Everhatch`;
-    for (const [key, value] of Object.entries({ ...copy, arcadeTitle, arcadeBody })) {
+    for (const [key, value] of Object.entries({ ...copy, arcadeTitle, arcadeBody, courierBody })) {
       const element = document.querySelector(`[data-i18n="${key}"]`);
       if (element) element.textContent = value;
     }
