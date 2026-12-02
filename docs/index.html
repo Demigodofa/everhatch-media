@@ -43,8 +43,11 @@
     .intro p { margin-top: .55rem; max-width: 42ch }
     a { color: #90fff0; text-underline-offset: .2em }
     .play { display: inline-flex; justify-content: center; align-items: center; padding: .85rem 1.4rem; background: #70f4cf; color: #141d23; border-radius: .5rem; font-weight: 800; text-decoration: none }
-    .play:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid #ffd58e; outline-offset: 4px }
+    .play:focus-visible, a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #ffd58e; outline-offset: 4px }
     .play:hover { background: #acffe7 }
+    .game-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem }
+    .share-game { padding: .75rem; border: 1px solid #63506e; border-radius: .5rem; background: transparent; color: #90fff0; font: inherit; cursor: pointer }
+    #share-status:not(:empty) { flex-basis: 100%; overflow-wrap: anywhere }
     .eligibility { margin-top: .4rem }
     .film { padding-block: 1.25rem 1rem; border-top: 1px solid #63506e }
     .film h2 { font-size: 1.5rem; margin-bottom: .75rem }
@@ -89,7 +92,11 @@
       <video class="portrait" controls playsinline preload="none" poster="rooftop-trailer.jpg" aria-label="Everhatch rooftop garden trailer showing a sprout, bud, open flower, first sale and the Canal Courier" src="rooftop-trailer.mp4">
         <a href="rooftop-trailer.mp4">Watch the rooftop garden trailer</a>
       </video>
-      <p><a class="play" data-i18n="playBeta" href="https://www.roblox.com/join/70ch6">Join the free beta</a></p>
+      <div class="game-actions">
+        <a class="play" data-i18n="playBeta" href="https://www.roblox.com/join/70ch6">Join the free beta</a>
+        <button type="button" class="share-game" id="share-game" data-url="https://www.roblox.com/join/yfw7a" hidden>Share Everhatch</button>
+        <span id="share-status" class="eligibility" role="status"></span>
+      </div>
       <details><summary data-i18n="planting">Planting and the market · 15 seconds</summary>
         <video class="wide" controls playsinline preload="none" poster="rooftop.jpg" aria-label="Earlier widescreen gameplay showing planting and the market" src="first-garden.mp4">
           <a href="first-garden.mp4">Watch the 15-second garden clip</a>
@@ -124,6 +131,37 @@
     for (const link of document.querySelectorAll(".languages a")) {
       if (link.getAttribute("hreflang") === locale) link.setAttribute("aria-current", "page");
     }
+
+    const shareLabels = {
+      en: { button: "Share Everhatch", copied: "Roblox link copied" },
+      "pt-BR": { button: "Compartilhar Everhatch", copied: "Link do Roblox copiado" },
+      es: { button: "Compartir Everhatch", copied: "Enlace de Roblox copiado" },
+      ja: { button: "Everhatchを共有", copied: "Robloxのリンクをコピーしました" }
+    };
+    const shareButton = document.querySelector("#share-game");
+    const shareStatus = document.querySelector("#share-status");
+    const shareLabel = shareLabels[locale];
+    shareButton.textContent = shareLabel.button;
+    shareButton.hidden = false;
+    shareButton.addEventListener("click", async () => {
+      const url = shareButton.dataset.url;
+      shareStatus.textContent = "";
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Everhatch", url });
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url);
+        shareStatus.textContent = shareLabel.copied;
+      } catch {
+        shareStatus.textContent = url;
+      }
+    });
+
     const eventNotice = document.querySelector("#event-notice");
     const eventEnd = new Date(eventNotice.dataset.end);
     const remaining = eventEnd.getTime() - Date.now();
