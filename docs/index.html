@@ -49,6 +49,7 @@
     .play:hover { background: #acffe7 }
     .game-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem }
     .share-game { padding: .75rem; border: 1px solid #63506e; border-radius: .5rem; background: transparent; color: #90fff0; font: inherit; cursor: pointer }
+    #event-notice:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-bottom: 1rem }
     #share-status:not(:empty) { flex-basis: 100%; overflow-wrap: anywhere }
     .eligibility { margin-top: .4rem }
     .film { padding-block: 1.25rem 1rem; border-top: 1px solid #63506e }
@@ -83,7 +84,7 @@
       </div>
     </header>
     <p id="event-notice" hidden data-start="2026-12-02T21:00:00Z" data-end="2026-12-02T23:00:00Z">
-      <a href="https://www.roblox.com/events/72441178475332239">Rooftop Harvest on Roblox</a>
+      <a class="share-game" href="https://www.roblox.com/events/72441178475332239">Rooftop Harvest on Roblox</a>
       <span></span>
     </p>
     <img class="cover" src="cover.jpg" alt="Illustrated cover featuring a gardener and the many-tailed Canal Courier" width="1920" height="1080" fetchpriority="high">
@@ -188,23 +189,29 @@
     });
 
     const eventNotice = document.querySelector("#event-notice");
+    const eventStart = new Date(eventNotice.dataset.start);
     const eventEnd = new Date(eventNotice.dataset.end);
-    const remaining = eventEnd.getTime() - Date.now();
-    if (remaining > 0) {
-      const eventLabels = {
-        en: "Rooftop Harvest on Roblox",
-        "pt-BR": "Colheita no Terraço no Roblox",
-        es: "Cosecha en la azotea en Roblox",
-        ja: "Robloxの屋上収穫イベント",
-        ko: "Roblox 옥상 수확 이벤트",
-      };
-      const eventTime = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
-      const eventStart = new Date(eventNotice.dataset.start);
-      eventNotice.querySelector("a").textContent = eventLabels[locale];
-      eventNotice.querySelector("span").textContent = ` · ${eventTime.format(eventStart)} – ${eventTime.format(eventEnd)}`;
-      eventNotice.hidden = false;
-      setTimeout(() => { eventNotice.hidden = true; }, remaining);
+    const eventLabels = {
+      en: ["Rooftop Harvest on Roblox", "Join Rooftop Harvest"],
+      "pt-BR": ["Colheita no Terraço no Roblox", "Entrar na Colheita no Terraço"],
+      es: ["Cosecha en la azotea en Roblox", "Unirse a la Cosecha en la azotea"],
+      ja: ["Robloxの屋上収穫イベント", "屋上収穫イベントに参加"],
+      ko: ["Roblox 옥상 수확 이벤트", "옥상 수확 이벤트 참여"],
+    };
+    const eventTime = new Intl.DateTimeFormat(locale, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+    eventNotice.querySelector("span").textContent = `${eventTime.format(eventStart)} – ${eventTime.format(eventEnd)}`;
+
+    function updateEventNotice() {
+      const now = Date.now();
+      eventNotice.hidden = now >= eventEnd.getTime();
+      if (eventNotice.hidden) return;
+      const started = now >= eventStart.getTime();
+      const [scheduled, join] = eventLabels[locale];
+      eventNotice.querySelector("a").textContent = started ? join : scheduled;
+      const next = started ? eventEnd : eventStart;
+      setTimeout(updateEventNotice, next.getTime() - now);
     }
+    updateEventNotice();
   </script>
 </body>
 </html>
