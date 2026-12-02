@@ -91,6 +91,10 @@
       <div><h2 id="garden" data-i18n="gardenTitle">Your rooftop garden</h2><p data-i18n="gardenBody">Grow a flower above a neon Japanese market. Sell it for Farm Cash or save it for a market order. Work toward a fox that helps your next crop grow.</p><p data-i18n="seedKiosk">Choose from 96 seed packets with rotating stock and sale-based unlocks. Open Odds at the kiosk to see the chances.</p><p data-i18n="farmGear">After selling your first flower, tap Shop Farm Gear on the payout to buy a Court Sprayer for $3 in Farm Cash. Save $240 in Farm Cash for a permanent Harvest Basket that picks ripe crops in one row.</p><p data-i18n="launchChallenge">Aim at a flag in first person, pull back the band, and release. A standard shot costs $2 in Farm Cash. Each hit earns a City Pop Plum seed. Unlock giant shots once for $600 in Farm Cash, then pay $10 per shot. Each giant hit earns a Sunburst Sunflower seed.</p></div>
       <p class="eligibility" data-i18n="beta">Beta by Demigodofa</p>
     </section>
+    <section class="film" aria-labelledby="arcade-challenge">
+      <h2 id="arcade-challenge" data-i18n="arcadeTitle">Land a trick, grow a Ramune Berry</h2>
+      <p data-i18n="arcadeBody">Once you have a scooter, cross the bridge from Harvest Market to Riverside Arcade. Land a Tailwhip on the coral ramp to earn a Ramune Berry seed for your garden.</p>
+    </section>
     <section id="trailer" class="film" aria-labelledby="watch">
       <h2 id="watch" data-i18n="watch">Watch the garden in play</h2>
       <p data-i18n="trailerEra">This garden trailer was recorded before the first-person range.</p>
@@ -143,9 +147,17 @@
     const requested = new URLSearchParams(location.search).get("lang");
     const locale = Object.hasOwn(translations, requested) ? requested : "en";
     const copy = translations[locale];
+    const arcadeCopy = {
+      en: ["Land a trick, grow a Ramune Berry", "Once you have a scooter, cross the bridge from Harvest Market to Riverside Arcade. Land a Tailwhip on the coral ramp to earn a Ramune Berry seed for your garden."],
+      "pt-BR": ["Acerte a manobra e plante uma Ramune Berry", "Quando tiver um patinete, atravesse a ponte do Harvest Market até o Riverside Arcade. Acerte um Tailwhip na rampa coral para ganhar uma semente de Ramune Berry para o seu jardim."],
+      es: ["Clava un truco y cultiva una Ramune Berry", "Cuando tengas un patinete, cruza el puente desde Harvest Market hasta Riverside Arcade. Aterriza un Tailwhip en la rampa coral para ganar una semilla de Ramune Berry para tu jardín."],
+      ja: ["トリックを決めて、ラムネベリーを育てよう", "キックボードを手に入れたら、Harvest Marketから橋を渡ってRiverside Arcadeへ。コーラル色のランプで「Tailwhip」の着地を決めると、庭に植えられるラムネベリーの種が手に入ります。"],
+      ko: ["트릭을 성공하고 라무네 베리를 키워 보세요", "킥보드를 얻으면 Harvest Market에서 다리를 건너 Riverside Arcade로 가세요. 산호색 램프에서 Tailwhip을 성공적으로 착지하면 텃밭에 심을 라무네 베리 씨앗을 받아요."],
+    };
+    const [arcadeTitle, arcadeBody] = arcadeCopy[locale];
     document.documentElement.lang = locale;
     document.title = locale === "en" ? "Everhatch · A rooftop garden on Roblox" : `${copy.gardenTitle} · Everhatch`;
-    for (const [key, value] of Object.entries(copy)) {
+    for (const [key, value] of Object.entries({ ...copy, arcadeTitle, arcadeBody })) {
       const element = document.querySelector(`[data-i18n="${key}"]`);
       if (element) element.textContent = value;
     }
