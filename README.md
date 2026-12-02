@@ -16,4 +16,4 @@ Grow flowers above a neon Japanese market. Sell your first harvest for Farm Cash
 
 You can use these files in coverage of Everhatch. Please credit **Everhatch by Demigodofa on Roblox**.
 
-[Leave playtest feedback on BloxStack](https://bloxstack.app/playtests/ptvhkp-everhatch-16-can-you-grow-a-sunflower-taller-than-your-avata). We would like to know what you chose after your first sale, or where you stopped.
+If you play, I’d appreciate a quick note about what you tried after your first sale or where you got stuck. [Leave a comment on the Everhatch post](https://www.reddit.com/user/BakdUpOffRoad/comments/1yb5xz9/everhatch_is_open_on_roblox/).
