@@ -94,7 +94,8 @@
     </section>
     <section class="film" aria-labelledby="arcade-challenge">
       <h2 id="arcade-challenge" data-i18n="arcadeTitle">Land a trick, grow a Ramune Berry</h2>
-      <p data-i18n="arcadeBody">Once you have a scooter, cross the bridge from Harvest Market to Riverside Arcade. Land a Tailwhip on the coral ramp to earn a Ramune Berry seed for your garden.</p>
+      <p data-i18n="arcadeBody">The Avenue Scooter costs 100,000 Farm Cash. Once you have it, cross the bridge from Harvest Market to Riverside Arcade. Land three practice hops, then land a Tailwhip on the coral ramp to earn a Ramune Berry seed.</p>
+      <p data-i18n="raceBody">Try a timed lap at Riverside Arcade. Cross the starting stripe, ride over both banks and weave through four gates. The timer shows your best lap for the session.</p>
       <p data-i18n="courierBody">Once you pick a ripe Ramune Berry, pack it at Harvest Market and ride to Riverside Night Market. Your first delivery earns 22 Farm Cash and a permanent enamel scooter badge.</p>
     </section>
     <section id="trailer" class="film" aria-labelledby="watch">
@@ -150,16 +151,41 @@
     const locale = Object.hasOwn(translations, requested) ? requested : "en";
     const copy = translations[locale];
     const arcadeCopy = {
-      en: ["Land a trick, grow a Ramune Berry", "Once you have a scooter, cross the bridge from Harvest Market to Riverside Arcade. Land a Tailwhip on the coral ramp to earn a Ramune Berry seed for your garden.", "Once you pick a ripe Ramune Berry, pack it at Harvest Market and ride to Riverside Night Market. Your first delivery earns 22 Farm Cash and a permanent enamel scooter badge."],
-      "pt-BR": ["Acerte a manobra e plante uma Ramune Berry", "Quando tiver um patinete, atravesse a ponte do Harvest Market até o Riverside Arcade. Acerte um Tailwhip na rampa coral para ganhar uma semente de Ramune Berry para o seu jardim.", "Colha uma Ramune Berry madura, embale a fruta no Harvest Market e leve de patinete ao Riverside Night Market. A primeira entrega rende 22 Farm Cash e um emblema de patinete esmaltado permanente."],
-      es: ["Clava un truco y cultiva una Ramune Berry", "Cuando tengas un patinete, cruza el puente desde Harvest Market hasta Riverside Arcade. Aterriza un Tailwhip en la rampa coral para ganar una semilla de Ramune Berry para tu jardín.", "Recoge una Ramune Berry madura, empácala en Harvest Market y llévala en patinete a Riverside Night Market. En tu primera entrega ganas 22 Farm Cash y una insignia esmaltada permanente para tu patinete."],
-      ja: ["トリックを決めて、ラムネベリーを育てよう", "キックボードを手に入れたら、Harvest Marketから橋を渡ってRiverside Arcadeへ。コーラル色のランプで「Tailwhip」の着地を決めると、庭に植えられるラムネベリーの種が手に入ります。", "熟したラムネベリーを収穫したら、Harvest Marketで荷造りし、キックボードでRiverside Night Marketまで届けよう。初回の配達でファームキャッシュ22と、ずっと使えるキックボード用のエナメルバッジがもらえます。"],
-      ko: ["트릭을 성공하고 라무네 베리를 키워 보세요", "킥보드를 얻으면 Harvest Market에서 다리를 건너 Riverside Arcade로 가세요. 산호색 램프에서 Tailwhip을 성공적으로 착지하면 텃밭에 심을 라무네 베리 씨앗을 받아요.", "잘 익은 라무네 베리를 따서 Harvest Market에서 포장한 뒤, 킥보드를 타고 Riverside Night Market에 배달하세요. 첫 배달을 마치면 농장 캐시 22와 영구 에나멜 킥보드 배지를 받아요."],
+      en: [
+        "Land a trick, grow a Ramune Berry",
+        "The Avenue Scooter costs 100,000 Farm Cash. Once you have it, cross the bridge from Harvest Market to Riverside Arcade. Land three practice hops, then land a Tailwhip on the coral ramp to earn a Ramune Berry seed.",
+        "Try a timed lap at Riverside Arcade. Cross the starting stripe, ride over both banks and weave through four gates. The timer shows your best lap for the session.",
+        "Once you pick a ripe Ramune Berry, pack it at Harvest Market and ride to Riverside Night Market. Your first delivery earns 22 Farm Cash and a permanent enamel scooter badge.",
+      ],
+      "pt-BR": [
+        "Acerte a manobra e plante uma Ramune Berry",
+        "O patinete Avenue custa 100.000 Farm Cash. Depois de comprar, atravesse a ponte do Harvest Market até o Riverside Arcade. Acerte três saltos de treino e faça um Tailwhip na rampa coral para ganhar uma semente de Ramune Berry.",
+        "Faça uma volta cronometrada no Riverside Arcade. Cruze a faixa de largada, passe pelas duas rampas onduladas e faça o slalom pelos quatro portões. O cronômetro mostra sua melhor volta na sessão.",
+        "Colha uma Ramune Berry madura, embale a fruta no Harvest Market e leve de patinete ao Riverside Night Market. A primeira entrega rende 22 Farm Cash e um emblema de patinete esmaltado permanente.",
+      ],
+      es: [
+        "Clava un truco y cultiva una Ramune Berry",
+        "El patinete Avenue cuesta 100.000 Farm Cash. Cuando lo tengas, cruza el puente desde Harvest Market hasta Riverside Arcade. Aterriza tres saltos de práctica y luego un Tailwhip en la rampa coral para ganar una semilla de Ramune Berry.",
+        "Haz una vuelta cronometrada en Riverside Arcade. Cruza la línea de salida, pasa por las dos rampas onduladas y haz eslalon por cuatro puertas. El cronómetro muestra tu mejor vuelta de la sesión.",
+        "Recoge una Ramune Berry madura, empácala en Harvest Market y llévala en patinete a Riverside Night Market. En tu primera entrega ganas 22 Farm Cash y una insignia esmaltada permanente para tu patinete.",
+      ],
+      ja: [
+        "トリックを決めて、ラムネベリーを育てよう",
+        "Avenue Scooterはファームキャッシュ10万で買えます。手に入れたらHarvest Marketから橋を渡ってRiverside Arcadeへ。練習ジャンプを3回着地させてから、コーラル色のランプで「Tailwhip」の着地を決めると、ラムネベリーの種がもらえます。",
+        "Riverside Arcadeでタイムアタックに挑戦しよう。スタートラインを越え、2つの起伏を乗り越えて4つのゲートを抜けよう。タイマーにそのセッションのベストタイムが表示されます。",
+        "熟したラムネベリーを収穫したら、Harvest Marketで荷造りし、キックボードでRiverside Night Marketまで届けよう。初回の配達でファームキャッシュ22と、ずっと使えるキックボード用のエナメルバッジがもらえます。",
+      ],
+      ko: [
+        "트릭을 성공하고 라무네 베리를 키워 보세요",
+        "Avenue Scooter는 농장 캐시 100,000에 살 수 있어요. 킥보드를 얻으면 Harvest Market에서 다리를 건너 Riverside Arcade로 가세요. 연습 점프를 세 번 착지한 뒤 산호색 램프에서 Tailwhip을 성공하면 라무네 베리 씨앗을 받아요.",
+        "Riverside Arcade에서 타임 어택에 도전해 보세요. 출발선을 지나 두 개의 물결 구간을 넘고 네 개의 게이트를 지그재그로 통과하세요. 타이머에는 이번 세션의 최고 기록이 표시돼요.",
+        "잘 익은 라무네 베리를 따서 Harvest Market에서 포장한 뒤, 킥보드를 타고 Riverside Night Market에 배달하세요. 첫 배달을 마치면 농장 캐시 22와 영구 에나멜 킥보드 배지를 받아요.",
+      ],
     };
-    const [arcadeTitle, arcadeBody, courierBody] = arcadeCopy[locale];
+    const [arcadeTitle, arcadeBody, raceBody, courierBody] = arcadeCopy[locale];
     document.documentElement.lang = locale;
     document.title = locale === "en" ? "Everhatch · A rooftop garden on Roblox" : `${copy.gardenTitle} · Everhatch`;
-    for (const [key, value] of Object.entries({ ...copy, arcadeTitle, arcadeBody, courierBody })) {
+    for (const [key, value] of Object.entries({ ...copy, arcadeTitle, arcadeBody, raceBody, courierBody })) {
       const element = document.querySelector(`[data-i18n="${key}"]`);
       if (element) element.textContent = value;
     }
