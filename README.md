@@ -4,7 +4,7 @@ Grow flowers above a neon Japanese market. Sell your first harvest for Farm Cash
 
 [Play Everhatch on Roblox](https://www.roblox.com/games/126168439368571/Everhatch). The free beta is open on mobile and desktop to age-checked Roblox accounts 16 and older.
 
-[Watch gameplay in your browser](https://demigodofa.github.io/everhatch-media/).
+[Watch seven seconds of rooftop and market gameplay](https://demigodofa.github.io/everhatch-media/).
 
 ## Gameplay and cover art
 
